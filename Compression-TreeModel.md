@@ -1,11 +1,3 @@
-
-# Binary AST Tree Model
-
-BinaryAST for the purposes of this document is an abstract
-syntax tree schema specified as a collection of types whose
-instances and relationships between them allow the
-construction of a tree of values.
-
 For notational clarity, we introduce terms and several
 concepts here.
 
