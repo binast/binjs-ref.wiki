@@ -33,14 +33,19 @@ Most of the design decisions in the following sections are being driven by analy
 
 The final architecture will likely have the following major components:
 
-### 1. Entropy Coder
+### Tree Model
+
+See [[Compression/TreeModel]] for a semi-formal description of the tree model.
+
+### Coding Algorithm
 
 This is a largely "pluggable" piece - it can either be an arithmetic coder or an ANS coder.  Their compression performance is equivalent, so higher-level algorithms can be evaluated on either.  The CPU-performance of the ANS coder however is much better than arithmetic coding, and ANS should be the preferred entropy coding approach for the final format.
 
 It has a simple API: `encode(Symbol, ProbabilityTable)`.  At every symbol, the higher level layer computes a symbol probability table for that step and passes it to the encoder (along with the symbol to encode).
 
-### 2. Path-Prediction of symbols
+### Prediction Model
 
-Predicting the probability of symbols by collecting statistics for all symbols sharing some part of the "parent" path has proven highly valuable in compressing tree types, boolean values, and array lengths.
+Different prediction models are used to produce probability distributions with which to encode values within the tree.  These models are listed below:
 
-See [[Compression/PathPredictionModel]] for details.
+* [[Compression/ContextualPredictionModel]] - a set of probability tables built into the encoder which predicts values in the tree by considering the value's ancestors in the tree.
+* [[Compression/StringWindows]] - a set of probability tables built into the encoder which predicts string-reference values in the tree using a fixed-size cache.
